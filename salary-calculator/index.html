@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Salary, CTC to In-hand">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -768,9 +768,6 @@
 
         // The payslip sums and the tax estimate live in /js/calc/salary.js (unit tested in tests/unit)
         const s = QTCalc.salary.calculate({ annualCTC, cityType, basicPercent, monthlyBonus, profTax });
-
-        // GA4 Tracking
-        trackCalculatorUsage('Salary Calculator', annualCTC);
 
         // Display Results
         document.getElementById('monthlyInHand').textContent = fmt(Math.round(s.monthlyInHand));

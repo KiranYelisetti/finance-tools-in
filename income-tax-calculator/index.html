@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Income Tax">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -849,9 +849,6 @@
         const totalGross = t.totalGross;
         const o = t.old;
         const n = t.new;
-
-        // GA4 Tracking
-        trackCalculatorUsage('Income Tax Calculator', value('grossSalary'));
 
         // ---- Display Old Regime ----
         document.getElementById('oldGrossIncome').textContent = fmt(totalGross);

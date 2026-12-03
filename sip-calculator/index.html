@@ -84,7 +84,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="SIP">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -781,9 +781,6 @@
 
         // The sum lives in /js/calc/sip.js (unit tested in tests/unit)
         const sip = QTCalc.sip.futureValue(p, r, t);
-
-        // GA4 Event Tracking
-        trackCalculatorUsage('SIP Calculator', p);
 
         // Update UI
         document.getElementById('totalValue').innerText = formatCurrency(sip.futureValue);

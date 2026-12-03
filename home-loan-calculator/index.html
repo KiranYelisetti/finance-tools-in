@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Home Loan EMI">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -267,7 +267,7 @@
         <nav class="qt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Loans</span><span aria-hidden="true">/</span><span>Home Loan EMI</span></nav>
         <div class="flex flex-wrap items-center gap-3 mt-5">
             <span class="qt-sticker is-loans">Loans</span>
-            <span class="qt-stamp">Updated 7 Nov 2026</span>
+            <span class="qt-stamp">Updated 3 Dec 2026</span>
         </div>
         <h1 class="qt-h1 mt-4">Home Loan EMI Calculator</h1>
         <p class="qt-lede mt-4 hidden sm:block">Your monthly EMI, the interest over the full tenure, and what a yearly prepayment saves. Drag a slider or type a figure and everything updates.</p>
@@ -546,13 +546,6 @@
         calculateHomeLoan(false);
     });
 
-    // Count one use per pause in typing, not one per keystroke
-    let trackTimer = null;
-    function trackLater(amount) {
-        clearTimeout(trackTimer);
-        trackTimer = setTimeout(() => trackCalculatorUsage('Home Loan Calculator', amount), 2000);
-    }
-
     function calculateHomeLoan(shouldScroll = true) {
         const loanAmount = parseINR(document.getElementById('loanAmount').value);
         const annualRate = parseINR(document.getElementById('interestRate').value);
@@ -568,8 +561,6 @@
         const emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) / (Math.pow(1 + monthlyRate, tenureMonths) - 1);
         const totalAmount = emi * tenureMonths;
         const totalInterest = totalAmount - loanAmount;
-
-        trackLater(loanAmount);
 
         // Yearly prepayment, applied at the end of each loan year from the start year
         const enablePrepayment = document.getElementById('enablePrepayment').checked;

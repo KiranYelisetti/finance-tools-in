@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Image Resizer">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -807,9 +807,6 @@
     }
 
     function downloadImage() {
-        // GA4 Event Tracking
-        trackCalculatorUsage('Image Resizer', 'download');
-
         const format = document.getElementById('outputFormat').value;
         const quality = parseInt(document.getElementById('quality').value) / 100;
 

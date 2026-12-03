@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Car Loan">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -268,7 +268,7 @@
             <nav class="qt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Loans</span><span aria-hidden="true">/</span><span>Car Loan</span></nav>
             <div class="flex flex-wrap items-center gap-3 mt-5">
                 <span class="qt-sticker is-loans">Loans</span>
-                <span class="qt-stamp">Updated 7 Nov 2026</span>
+                <span class="qt-stamp">Updated 3 Dec 2026</span>
             </div>
             <h1 class="qt-h1 mt-4">Car Loan EMI Calculator</h1>
             <p class="qt-lede mt-4">Calculate your car loan EMI, on-road price, and total cost. Get accurate estimates for new and used car loans from all major Indian banks.</p>
@@ -937,9 +937,6 @@
 
         // The sums live in /js/calc/car-loan.js (unit tested in tests/unit)
         const r = QTCalc.carLoan.calculate({ carPrice, downPayment, annualRate, tenureYears, insurance, rtoTaxPercent, accessories, otherCharges });
-
-        // GA4 Event Tracking
-        trackCalculatorUsage('Car Loan Calculator', r.loanAmount);
 
         // Display results
         document.getElementById('monthlyEMI').textContent = formatIndianCurrency(Math.round(r.emi));

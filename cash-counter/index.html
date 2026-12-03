@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Cash Counter">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -511,7 +511,7 @@
                     class="qt-btn flex-1">
                     Reset All
                 </button>
-                <button onclick="calculateTotal(); trackCalculatorUsage('Cash Counter', document.getElementById('totalAmount').innerText)"
+                <button onclick="calculateTotal()"
                     class="qt-btn flex-1">
                     Recalculate
                 </button>

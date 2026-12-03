@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Sukanya Samriddhi">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -281,7 +281,7 @@
             <nav class="qt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Savings and plans</span><span aria-hidden="true">/</span><span>Sukanya Samriddhi</span></nav>
             <div class="flex flex-wrap items-center gap-3 mt-5">
                 <span class="qt-sticker is-savings">Savings and plans</span>
-                <span class="qt-stamp">Updated 7 Nov 2026</span>
+                <span class="qt-stamp">Updated 3 Dec 2026</span>
             </div>
             <h1 class="qt-h1 mt-4">SSY Calculator</h1>
             <p class="qt-lede mt-4">Sukanya Samriddhi Yojana Calculator - Secure Your Daughter's Future</p>
@@ -1010,9 +1010,6 @@
     }
 
     function showSSY(currentAge, annualDeposit, r) {
-        // GA4 Event Tracking
-        trackCalculatorUsage('SSY Calculator', annualDeposit);
-
         // Display Results
         document.getElementById('maturityValue').textContent = formatIndianCurrency(r.maturityValue);
         document.getElementById('totalInvestment').textContent = formatIndianCurrency(r.totalInvestment);

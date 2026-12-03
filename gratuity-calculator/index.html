@@ -80,7 +80,7 @@
     
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans" data-tool="Gratuity">
     <header class="qt-header">
     <div class="qt-wrap qt-header-inner">
         <a href="/" class="qt-brand">
@@ -571,7 +571,6 @@
 
             $('results').classList.remove('hidden');
             if (track) {
-                trackCalculatorUsage('Gratuity Calculator', basicDA);
                 $('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }

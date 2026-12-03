@@ -218,23 +218,26 @@ function shareResult(title, amountString) {
     window.open(url, '_blank');
 }
 
-/**
- * GA4 Event Tracking Helper
- * @param {string} toolName - Name of the calculator/tool
- * @param {number|string} value - Principal amount or key metric
- */
-function trackCalculatorUsage(toolName, value) {
-    if (typeof gtag !== 'undefined') {
-        gtag('event', 'tool_usage', {
-            'tool_name': toolName,
-            'value': value,
-            'currency': 'INR'
-        });
-        console.log(`GA4 Event - tool_usage: ${toolName}, Value: ${value}`);
-    } else {
-        console.log(`GA4 Not Loaded - tool_usage: ${toolName}, Value: ${value}`);
+// ─── tool_usage: once per page visit, on every tool (hub D-300) ─────
+// base.njk marks a tool page with <body data-tool="..."> from _data/tools.js. The first time a person types,
+// chooses or presses a button inside <main>, one tool_usage goes out. Until 3 Dec 2026 only 16 of 21 tools sent
+// it, some on page load before any use, once per Calculate press, with the typed amount as value and INR as
+// currency, so GA added up loan amounts as if they were money earned. Now every tool counts the same way, events
+// a script fires (isTrusted false) never count, and no amount leaves the page.
+(function watchToolUse() {
+    var tool = document.body && document.body.dataset.tool;
+    if (!tool) return;
+    var kinds = ['input', 'change', 'click', 'drop'];
+    function onUse(e) {
+        var t = e.target;
+        var main = document.querySelector('main');
+        if (!e.isTrusted || !main || !(t instanceof Element) || !main.contains(t)) return;
+        if (e.type === 'click' && !t.closest('button, [role="button"], input, select, label, summary, [onclick]')) return;
+        kinds.forEach(function (k) { document.removeEventListener(k, onUse, true); });
+        trackEvent('tool_usage', { tool_name: tool });
     }
-}
+    kinds.forEach(function (k) { document.addEventListener(k, onUse, true); });
+})();
 
 /**
  * Generic GA4 Event Helper
