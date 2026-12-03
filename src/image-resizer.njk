@@ -627,9 +627,6 @@ noIconFont: true
     }
 
     function downloadImage() {
-        // GA4 Event Tracking
-        trackCalculatorUsage('Image Resizer', 'download');
-
         const format = document.getElementById('outputFormat').value;
         const quality = parseInt(document.getElementById('quality').value) / 100;
 

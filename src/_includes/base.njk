@@ -86,7 +86,7 @@
     {% block head %}{% endblock %}
 </head>
 
-<body class="qt min-h-screen font-sans">
+<body class="qt min-h-screen font-sans"{% for g in tools %}{% for t in g.tools %}{% if t.url == page.url %} data-tool="{{ t.name }}"{% endif %}{% endfor %}{% endfor %}>
     {% include "header.njk" %}
 
     {{ content | safe }}

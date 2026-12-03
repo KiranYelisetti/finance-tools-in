@@ -683,9 +683,6 @@ noIconFont: true
         const o = t.old;
         const n = t.new;
 
-        // GA4 Tracking
-        trackCalculatorUsage('Income Tax Calculator', value('grossSalary'));
-
         // ---- Display Old Regime ----
         document.getElementById('oldGrossIncome').textContent = fmt(totalGross);
         document.getElementById('oldStdDeduction').textContent = '- ' + fmt(o.stdDeduction);

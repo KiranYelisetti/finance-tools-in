@@ -926,9 +926,6 @@ noIconFont: true
         const r = QTCalc.ppf.calculate(annualContribution, years, ratePct);
         if (!r) return;
 
-        // GA4 Event Tracking
-        trackCalculatorUsage('PPF Calculator', annualContribution);
-
         // Display Results
         document.getElementById('maturityValue').textContent = formatIndianCurrency(r.maturityValue);
         document.getElementById('totalContribution').textContent = formatIndianCurrency(r.totalContribution);

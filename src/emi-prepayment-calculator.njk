@@ -322,9 +322,6 @@ noIconFont: true
         const newEnd = new Date(today);
         newEnd.setMonth(newEnd.getMonth() + month);
 
-        // GA4 Tracking
-        trackCalculatorUsage('EMI Prepayment Calculator', P);
-
         // Display
         document.getElementById('interestSaved').textContent = fmt(Math.round(r.interestSaved));
         const timeSavedText = QTCalc.emiPrepayment.durationText(r.monthsSaved);

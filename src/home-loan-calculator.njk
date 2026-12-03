@@ -361,13 +361,6 @@ sources:
         calculateHomeLoan(false);
     });
 
-    // Count one use per pause in typing, not one per keystroke
-    let trackTimer = null;
-    function trackLater(amount) {
-        clearTimeout(trackTimer);
-        trackTimer = setTimeout(() => trackCalculatorUsage('Home Loan Calculator', amount), 2000);
-    }
-
     function calculateHomeLoan(shouldScroll = true) {
         const loanAmount = parseINR(document.getElementById('loanAmount').value);
         const annualRate = parseINR(document.getElementById('interestRate').value);
@@ -383,8 +376,6 @@ sources:
         const emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) / (Math.pow(1 + monthlyRate, tenureMonths) - 1);
         const totalAmount = emi * tenureMonths;
         const totalInterest = totalAmount - loanAmount;
-
-        trackLater(loanAmount);
 
         // Yearly prepayment, applied at the end of each loan year from the start year
         const enablePrepayment = document.getElementById('enablePrepayment').checked;

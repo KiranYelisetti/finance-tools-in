@@ -761,9 +761,6 @@ noIconFont: true
         // The sums live in /js/calc/car-loan.js (unit tested in tests/unit)
         const r = QTCalc.carLoan.calculate({ carPrice, downPayment, annualRate, tenureYears, insurance, rtoTaxPercent, accessories, otherCharges });
 
-        // GA4 Event Tracking
-        trackCalculatorUsage('Car Loan Calculator', r.loanAmount);
-
         // Display results
         document.getElementById('monthlyEMI').textContent = formatIndianCurrency(Math.round(r.emi));
         document.getElementById('onRoadPrice').textContent = formatIndianCurrency(Math.round(r.onRoadPrice));

@@ -467,7 +467,6 @@ sources:
     }
 
     function copyToClipboard(elementId, event) {
-        trackCalculatorUsage('Number to Words', document.getElementById('numberInput').value);
         var text = document.getElementById(elementId).textContent;
         var button = event.target.closest('button');
         window.qt.copy(text, button);

@@ -635,9 +635,6 @@ noIconFont: true
         // The sum lives in /js/calc/sip.js (unit tested in tests/unit)
         const sip = QTCalc.sip.futureValue(p, r, t);
 
-        // GA4 Event Tracking
-        trackCalculatorUsage('SIP Calculator', p);
-
         // Update UI
         document.getElementById('totalValue').innerText = formatCurrency(sip.futureValue);
         document.getElementById('investedAmount').innerText = formatCurrency(sip.invested);

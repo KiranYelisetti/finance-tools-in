@@ -599,9 +599,6 @@ noIconFont: true
         // The payslip sums and the tax estimate live in /js/calc/salary.js (unit tested in tests/unit)
         const s = QTCalc.salary.calculate({ annualCTC, cityType, basicPercent, monthlyBonus, profTax });
 
-        // GA4 Tracking
-        trackCalculatorUsage('Salary Calculator', annualCTC);
-
         // Display Results
         document.getElementById('monthlyInHand').textContent = fmt(Math.round(s.monthlyInHand));
         document.getElementById('annualInHand').textContent = 'Annual In-Hand: ' + fmt(Math.round(s.annualInHand));
