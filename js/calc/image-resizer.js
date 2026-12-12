@@ -47,7 +47,46 @@
         return sizeMB > 1 ? sizeMB + ' MB' : sizeKB + ' KB';
     }
 
-    var api = { targetSize: targetSize, linkedSide: linkedSide, parsePreset: parsePreset, extensionFor: extensionFor, fileSizeLabel: fileSizeLabel };
+    // Exam presets (12 Dec 2026): the part of the original to draw so it fills the target frame without stretching,
+    // cut evenly from both sides (a portrait photo for a passport frame loses a little top and bottom).
+    function coverCrop(srcW, srcH, dstW, dstH) {
+        var src = srcW / srcH, dst = dstW / dstH;
+        if (src > dst) {
+            var sw = Math.round(srcH * dst);
+            return { sx: Math.round((srcW - sw) / 2), sy: 0, sw: sw, sh: srcH };
+        }
+        var sh = Math.round(srcW / dst);
+        return { sx: 0, sy: Math.round((srcH - sh) / 2), sw: srcW, sh: sh };
+    }
+
+    // The highest JPEG quality whose file fits inside [minBytes, maxBytes]. encode(q) resolves to a size in bytes and
+    // grows with q. Halving the range eight times gets within about half a percent of quality.
+    // status: 'ok', 'too-big' (even the lowest quality is over the limit: use smaller pixels) or
+    // 'too-small' (even quality 1 is under the minimum: the picture is too plain or too small).
+    function fitQuality(encode, minBytes, maxBytes) {
+        var lo = 0.05, hi = 1;
+        return Promise.resolve(encode(hi)).then(function (top) {
+            if (top <= maxBytes) {
+                return { quality: hi, bytes: top, status: top >= minBytes ? 'ok' : 'too-small' };
+            }
+            return Promise.resolve(encode(lo)).then(function (bottom) {
+                if (bottom > maxBytes) return { quality: lo, bytes: bottom, status: 'too-big' };
+                var best = { quality: lo, bytes: bottom };
+                var step = function (i) {
+                    if (i === 8) return { quality: best.quality, bytes: best.bytes, status: best.bytes >= minBytes ? 'ok' : 'too-small' };
+                    var mid = (lo + hi) / 2;
+                    return Promise.resolve(encode(mid)).then(function (b) {
+                        if (b <= maxBytes) { lo = mid; best = { quality: mid, bytes: b }; } else hi = mid;
+                        return step(i + 1);
+                    });
+                };
+                return step(0);
+            });
+        });
+    }
+
+    var api = { targetSize: targetSize, linkedSide: linkedSide, parsePreset: parsePreset, extensionFor: extensionFor, fileSizeLabel: fileSizeLabel,
+        coverCrop: coverCrop, fitQuality: fitQuality };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else (root.QTCalc = root.QTCalc || {}).imageResizer = api;
 })(typeof window !== 'undefined' ? window : this);

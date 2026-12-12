@@ -24,7 +24,7 @@
 
     <!-- Primary Meta Tags -->
     <title>Image Resizer Online 2026 | Compress to 20kb, 50kb, 100kb</title>
-    <meta name="description" content="Resize and compress photos and signatures to a target size such as 20 KB, 50 KB or 100 KB for online application forms, convert between JPG, PNG and WebP, and learn how pixels, DPI and quality settings change the file size. Everything runs in your browser.">
+    <meta name="description" content="Resize a photo or signature for SSC, RRB, IBPS, UPSC or TGPSC with sizes from each notice, fitted to the KB range in your browser. Or any image to 20 or 50 KB.">
     
     <meta name="keywords" content="resize image to 20kb, compress image to 50kb, online photo resizer for signature, resize jpg for exam form, passport size photo converter, image compressor 2026, jpg to png, png to webp">
     
@@ -36,7 +36,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.quicktoolsplus.com/image-resizer/">
     <meta property="og:title" content="Image Resizer Online 2026 - Resize JPG/PNG to 20kb, 50kb">
-    <meta property="og:description" content="Resize and compress photos and signatures to a target size such as 20 KB, 50 KB or 100 KB for online application forms, convert between JPG, PNG and WebP, and learn how pixels, DPI and quality settings change the file size. Everything runs in your browser.">
+    <meta property="og:description" content="Resize a photo or signature for SSC, RRB, IBPS, UPSC or TGPSC with sizes from each notice, fitted to the KB range in your browser. Or any image to 20 or 50 KB.">
     <meta property="og:image" content="https://www.quicktoolsplus.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +48,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.quicktoolsplus.com/image-resizer/">
     <meta name="twitter:title" content="Image Resizer Online 2026 - Resize JPG/PNG to 20kb, 50kb">
-    <meta name="twitter:description" content="Resize and compress photos and signatures to a target size such as 20 KB, 50 KB or 100 KB for online application forms, convert between JPG, PNG and WebP, and learn how pixels, DPI and quality settings change the file size. Everything runs in your browser.">
+    <meta name="twitter:description" content="Resize a photo or signature for SSC, RRB, IBPS, UPSC or TGPSC with sizes from each notice, fitted to the KB range in your browser. Or any image to 20 or 50 KB.">
     <meta name="twitter:image" content="https://www.quicktoolsplus.com/og-image.png">
     <meta name="twitter:image:alt" content="Image Resizer Online 2026 - Resize JPG/PNG to 20kb, 50kb">
 
@@ -399,6 +399,7 @@
                                 <select id="resizeMode" onchange="updateResizeMode()"
                                     class="qt-input w-full">
                                     <option value="percentage">Percentage</option>
+                                    <option value="exam">Exam photo or signature</option>
                                     <option value="dimensions">Custom Dimensions</option>
                                     <option value="preset">Preset Sizes</option>
                                 </select>
@@ -435,6 +436,41 @@
                                         class="w-4 h-4 mr-2">
                                     <label for="maintainRatio" class="font-semibold">Maintain
                                         aspect ratio</label>
+                                </div>
+                            </div>
+
+                            <!-- Exam Mode: sizes from each exam's own notice (src/_data/examUploads.js) -->
+                            <div id="examMode" class="hidden space-y-3">
+                                <label for="examPreset" class="qt-label mb-2">Exam and upload</label>
+                                <select id="examPreset" onchange="applyExamPreset()" class="qt-input w-full"><optgroup label="SSC">
+                                    <option value="ssc-signature">SSC signature, 10 to 20 KB</option></optgroup><optgroup label="RRB">
+                                    <option value="rrb-signature">RRB signature, 30 to 49 KB</option></optgroup><optgroup label="IBPS">
+                                    <option value="ibps-photo">IBPS photo, 20 to 50 KB</option>
+                                    <option value="ibps-signature">IBPS signature, 10 to 20 KB</option>
+                                    <option value="ibps-thumb">IBPS left thumb impression, 20 to 50 KB</option>
+                                    <option value="ibps-declaration">IBPS handwritten declaration, 50 to 100 KB</option></optgroup><optgroup label="UPSC">
+                                    <option value="upsc-photo">UPSC photo, 20 to 200 KB</option>
+                                    <option value="upsc-signature">UPSC signature, three times, 20 to 100 KB</option></optgroup><optgroup label="TGPSC">
+                                    <option value="tgpsc-photo">TGPSC photo, 100 to 200 KB</option>
+                                    <option value="tgpsc-signature">TGPSC signature, 20 to 30 KB</option>
+                                    </optgroup>
+                                </select>
+                                <div id="examRule" class="qt-well text-sm space-y-1.5" aria-live="polite">
+                                    <p id="examRuleText" class="font-semibold"></p>
+                                    <p id="examRuleNote" class="text-muted"></p>
+                                    <p class="text-xs text-muted">From <a id="examSource" class="qt-link" href="#" target="_blank" rel="noopener"></a>, read on 12 Dec 2026.</p>
+                                </div>
+                                <p id="examFit" class="text-sm font-semibold" aria-live="polite"></p>
+                                <div id="nameDateBox" class="hidden space-y-2">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="nameDateOn" class="w-4 h-4 mr-2" onchange="resizeImage()">
+                                        <label for="nameDateOn" class="font-semibold">Print name and date under the photo</label>
+                                    </div>
+                                    <p class="text-xs text-muted">Only if your form asks for it. None of these notices asks in writing. TGPSC's registration form shows a sample photo with the name and the date of the photo printed under the face.</p>
+                                    <div id="nameDateFields" class="grid grid-cols-2 gap-2">
+                                        <input type="text" id="nameDateName" class="qt-input" maxlength="40" placeholder="Your name" aria-label="Name to print" oninput="resizeImage()">
+                                        <input type="date" id="nameDateDate" class="qt-input" aria-label="Date the photo was taken" onchange="resizeImage()">
+                                    </div>
                                 </div>
                             </div>
 
@@ -592,6 +628,34 @@
             </p>
         </div>
 
+        <!-- Exam sizes, from each notice (src/_data/examUploads.js) -->
+        <div class="mt-8 p-8" id="exam-sizes">
+            <h2 class="qt-section-title mb-4">Photo and Signature Sizes for SSC, RRB, IBPS, UPSC and TGPSC</h2>
+            <p class="mb-4">
+                Choose Exam photo or signature in the Resize Mode box above and the tool does the rest: it crops a photo to the frame, fits a signature whole on white, and finds the JPEG quality that lands inside the notice's KB range. Every figure below is copied from that exam's own latest notice, read on 12 Dec 2026.
+            </p>
+            <div class="qt-table-wrap mb-4">
+                <table class="qt-table">
+                    <thead><tr><th scope="col">Exam</th><th scope="col">Upload</th><th scope="col">The notice asks for</th><th scope="col">Source</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>SSC</strong></td><td>Signature</td><td>JPEG, 10 to 20 KB, about 6.0 × 2.0 cm. <span class="text-muted">Annexure IV of the same notice says 4.0 × 2.0 cm. SSC takes your photo live through the camera while you apply, so there is no photo to resize.</span></td><td><a class="qt-link" href="https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf" target="_blank" rel="noopener">SSC notice for CHSL 2026, 7 September 2026</a></td></tr>
+                        <tr><td><strong>RRB</strong></td><td>Signature</td><td>JPG, 30 to 49 KB, at least 140 × 60 pixels, black ink on white paper, centred in a 35 × 20 mm box. <span class="text-muted">RRB takes your photo live through the webcam or the phone&#39;s front camera, so there is no photo to resize. Read from CEN 09/2026. The NTPC and Station Master notices could not be downloaded to check.</span></td><td><a class="qt-link" href="https://rrb.indianrailways.gov.in/-/image/1793953984257Detailed_CEN_09-2026_English_Version.pdf/examsDocuments" target="_blank" rel="noopener">RRB CEN 09/2026, posted 5 November 2026</a></td></tr>
+                        <tr><td><strong>IBPS</strong></td><td>Photo</td><td>JPG, 200 × 230 pixels (preferred), 20 to 50 KB, recent colour passport style photo on a light, preferably white, background. <span class="text-muted">IBPS also captures a live photo by webcam or phone while you apply. The PO notice of 1 July 2026 has the same sizes.</span></td><td><a class="qt-link" href="https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf" target="_blank" rel="noopener">IBPS CRP CSA-XVI (Clerk) notification, 1 August 2026</a></td></tr>
+                        <tr><td><strong>IBPS</strong></td><td>Signature</td><td>JPG, 140 × 60 pixels (preferred), 10 to 20 KB, black ink on white paper, not in capital letters.</td><td><a class="qt-link" href="https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf" target="_blank" rel="noopener">IBPS CRP CSA-XVI (Clerk) notification, 1 August 2026</a></td></tr>
+                        <tr><td><strong>IBPS</strong></td><td>Left thumb impression</td><td>JPG, 240 × 240 pixels (3 × 3 cm at 200 DPI, preferred), 20 to 50 KB, black or blue ink on white paper.</td><td><a class="qt-link" href="https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf" target="_blank" rel="noopener">IBPS CRP CSA-XVI (Clerk) notification, 1 August 2026</a></td></tr>
+                        <tr><td><strong>IBPS</strong></td><td>Handwritten declaration</td><td>JPG, 800 × 400 pixels (10 × 5 cm at 200 DPI, preferred), 50 to 100 KB, in English, black ink, not in capital letters.</td><td><a class="qt-link" href="https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf" target="_blank" rel="noopener">IBPS CRP CSA-XVI (Clerk) notification, 1 August 2026</a></td></tr>
+                        <tr><td><strong>UPSC</strong></td><td>Photo</td><td>jpg named photo, 20 to 200 KB, recent, plain white background, face covering at least 75% of the photo, not signed. <span class="text-muted">UPSC gives no pixel size, so passport size 3.5 × 4.5 cm is used. A live photo is also captured and matched with this one.</span></td><td><a class="qt-link" href="https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf" target="_blank" rel="noopener">UPSC instructions for uploading photo and signature, for CSE 2026 (notice 05/2026-CSE)</a></td></tr>
+                        <tr><td><strong>UPSC</strong></td><td>Signature, three times</td><td>jpg named signature, 20 to 100 KB, 350 to 500 pixels, three signatures one below the other in one image, black ink on plain white paper.</td><td><a class="qt-link" href="https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf" target="_blank" rel="noopener">UPSC instructions for uploading photo and signature, for CSE 2026 (notice 05/2026-CSE)</a></td></tr>
+                        <tr><td><strong>TGPSC</strong></td><td>Photo</td><td>JPG or PNG, 100 to 200 KB, recent colour passport size photo, not older than 3 months before the last date to apply. <span class="text-muted">TGPSC&#39;s OTR user guide (January 2026) says 4 to 50 KB and 3.5 × 4.5 cm instead. Check what the form you upload to asks for.</span></td><td><a class="qt-link" href="https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzA3LUctMjAyNi1NUFNPLU5PVElGTjIwMjYxMDI4MjI1NDE2LnBkZg==r95v17a0y2d8i13v" target="_blank" rel="noopener">TGPSC notification 07/G/ES/2026, 28 October 2026</a></td></tr>
+                        <tr><td><strong>TGPSC</strong></td><td>Signature</td><td>JPG or PNG, 20 to 30 KB, scanned specimen signature. <span class="text-muted">TGPSC&#39;s OTR user guide (January 2026) says 1 to 30 KB and 3.5 × 1.5 cm instead.</span></td><td><a class="qt-link" href="https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzA3LUctMjAyNi1NUFNPLU5PVElGTjIwMjYxMDI4MjI1NDE2LnBkZg==r95v17a0y2d8i13v" target="_blank" rel="noopener">TGPSC notification 07/G/ES/2026, 28 October 2026</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mb-4">
+                SSC and RRB no longer take an uploaded photo: the application captures it live through your webcam or phone camera, so only the signature needs resizing. IBPS and UPSC take both an uploaded photo and a live one, and compare the two. Notices change every year, so check the one for your exam before you upload.
+            </p>
+        </div>
+
         <!-- DPI -->
         <div class="mt-8 p-8">
             <h2 class="qt-section-title mb-4">Pixels, Centimetres and DPI</h2>
@@ -684,9 +748,105 @@
 
 <script src="/js/calc/image-resizer.js"></script>
 <script>
+    // Exam presets, written at build time from src/_data/examUploads.js
+    const EXAM_UPLOADS = [{"id":"ssc-signature","exam":"SSC","item":"Signature","kind":"signature","fit":"contain","width":472,"height":157,"minKB":10,"maxKB":20,"grow":true,"file":"signature.jpg","source":"ssc","rule":"JPEG, 10 to 20 KB, about 6.0 × 2.0 cm.","note":"Annexure IV of the same notice says 4.0 × 2.0 cm. SSC takes your photo live through the camera while you apply, so there is no photo to resize."},{"id":"rrb-signature","exam":"RRB","item":"Signature","kind":"signature","fit":"contain","width":276,"height":157,"minKB":30,"maxKB":49,"grow":true,"file":"signature.jpg","source":"rrb","rule":"JPG, 30 to 49 KB, at least 140 × 60 pixels, black ink on white paper, centred in a 35 × 20 mm box.","note":"RRB takes your photo live through the webcam or the phone's front camera, so there is no photo to resize. Read from CEN 09/2026. The NTPC and Station Master notices could not be downloaded to check."},{"id":"ibps-photo","exam":"IBPS","item":"Photo","kind":"photo","fit":"cover","width":200,"height":230,"minKB":20,"maxKB":50,"grow":true,"file":"photo.jpg","source":"ibps","rule":"JPG, 200 × 230 pixels (preferred), 20 to 50 KB, recent colour passport style photo on a light, preferably white, background.","note":"IBPS also captures a live photo by webcam or phone while you apply. The PO notice of 1 July 2026 has the same sizes."},{"id":"ibps-signature","exam":"IBPS","item":"Signature","kind":"signature","fit":"contain","width":140,"height":60,"minKB":10,"maxKB":20,"grow":true,"file":"signature.jpg","source":"ibps","rule":"JPG, 140 × 60 pixels (preferred), 10 to 20 KB, black ink on white paper, not in capital letters."},{"id":"ibps-thumb","exam":"IBPS","item":"Left thumb impression","kind":"signature","fit":"contain","width":240,"height":240,"minKB":20,"maxKB":50,"grow":true,"file":"thumb.jpg","source":"ibps","rule":"JPG, 240 × 240 pixels (3 × 3 cm at 200 DPI, preferred), 20 to 50 KB, black or blue ink on white paper."},{"id":"ibps-declaration","exam":"IBPS","item":"Handwritten declaration","kind":"signature","fit":"contain","width":800,"height":400,"minKB":50,"maxKB":100,"grow":true,"file":"declaration.jpg","source":"ibps","rule":"JPG, 800 × 400 pixels (10 × 5 cm at 200 DPI, preferred), 50 to 100 KB, in English, black ink, not in capital letters."},{"id":"upsc-photo","exam":"UPSC","item":"Photo","kind":"photo","fit":"cover","width":276,"height":354,"minKB":20,"maxKB":200,"grow":true,"maxScale":5,"file":"photo.jpg","source":"upsc","rule":"jpg named photo, 20 to 200 KB, recent, plain white background, face covering at least 75% of the photo, not signed.","note":"UPSC gives no pixel size, so passport size 3.5 × 4.5 cm is used. A live photo is also captured and matched with this one."},{"id":"upsc-signature","exam":"UPSC","item":"Signature, three times","kind":"signature","fit":"contain","width":450,"height":450,"minKB":20,"maxKB":100,"grow":false,"file":"signature.jpg","source":"upsc","rule":"jpg named signature, 20 to 100 KB, 350 to 500 pixels, three signatures one below the other in one image, black ink on plain white paper."},{"id":"tgpsc-photo","exam":"TGPSC","item":"Photo","kind":"photo","fit":"cover","width":276,"height":354,"minKB":100,"maxKB":200,"grow":true,"maxScale":5,"file":"photo.jpg","source":"tgpsc","rule":"JPG or PNG, 100 to 200 KB, recent colour passport size photo, not older than 3 months before the last date to apply.","note":"TGPSC's OTR user guide (January 2026) says 4 to 50 KB and 3.5 × 4.5 cm instead. Check what the form you upload to asks for."},{"id":"tgpsc-signature","exam":"TGPSC","item":"Signature","kind":"signature","fit":"contain","width":276,"height":118,"minKB":20,"maxKB":30,"grow":true,"file":"signature.jpg","source":"tgpsc","rule":"JPG or PNG, 20 to 30 KB, scanned specimen signature.","note":"TGPSC's OTR user guide (January 2026) says 1 to 30 KB and 3.5 × 1.5 cm instead."}];
+    const EXAM_SOURCES = {"ssc":{"label":"SSC notice for CHSL 2026, 7 September 2026","url":"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf"},"rrb":{"label":"RRB CEN 09/2026, posted 5 November 2026","url":"https://rrb.indianrailways.gov.in/-/image/1793953984257Detailed_CEN_09-2026_English_Version.pdf/examsDocuments"},"ibps":{"label":"IBPS CRP CSA-XVI (Clerk) notification, 1 August 2026","url":"https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"},"upsc":{"label":"UPSC instructions for uploading photo and signature, for CSE 2026 (notice 05/2026-CSE)","url":"https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf"},"tgpsc":{"label":"TGPSC notification 07/G/ES/2026, 28 October 2026","url":"https://websitenew.tgpsc.gov.in/preview/RElSRUNUUkVDUlVJVE1FTlROT1RJLzA3LUctMjAyNi1NUFNPLU5PVElGTjIwMjYxMDI4MjI1NDE2LnBkZg==r95v17a0y2d8i13v"}};
+</script>
+<script>
     let originalImage = null;
     let canvas = document.getElementById('canvas');
     let ctx = canvas.getContext('2d');
+    let examRun = 0;     // the newest exam render; older ones stop when they see a newer number
+    let examBlob = null; // the exact file the exam fit produced, which Download saves
+
+    function currentExamPreset() {
+        const id = document.getElementById('examPreset').value;
+        return EXAM_UPLOADS.find((p) => p.id === id) || EXAM_UPLOADS[0];
+    }
+
+    function applyExamPreset() {
+        const p = currentExamPreset();
+        const src = EXAM_SOURCES[p.source];
+        document.getElementById('examRuleText').textContent = p.exam + ' ' + p.item.toLowerCase() + ': ' + p.rule;
+        document.getElementById('examRuleNote').textContent = p.note || '';
+        document.getElementById('examRuleNote').classList.toggle('hidden', !p.note);
+        const link = document.getElementById('examSource');
+        link.textContent = src.label;
+        link.href = src.url;
+        document.getElementById('nameDateBox').classList.toggle('hidden', p.kind !== 'photo');
+        const date = document.getElementById('nameDateDate');
+        if (!date.value) date.value = new Date().toISOString().slice(0, 10);
+        resizeImage();
+    }
+
+    // Draws the picture into the preset's frame at scale x the preset's pixels. Photos are cropped from the centre,
+    // signatures are fitted whole on white. An optional strip under a photo carries the name and the date.
+    function drawExam(p, scale) {
+        const w = Math.round(p.width * scale);
+        const h = Math.round(p.height * scale);
+        canvas.width = w;
+        canvas.height = h;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        const name = document.getElementById('nameDateName').value.trim();
+        const iso = document.getElementById('nameDateDate').value;
+        const withText = p.kind === 'photo' && document.getElementById('nameDateOn').checked && (name || iso);
+        const strip = withText ? Math.round(h * 0.18) : 0;
+        const boxH = h - strip;
+        const img = originalImage;
+        if (p.fit === 'cover') {
+            const c = QTCalc.imageResizer.coverCrop(img.width, img.height, w, boxH);
+            ctx.drawImage(img, c.sx, c.sy, c.sw, c.sh, 0, 0, w, boxH);
+        } else {
+            const k = Math.min(w / img.width, boxH / img.height);
+            const dw = Math.round(img.width * k), dh = Math.round(img.height * k);
+            ctx.drawImage(img, Math.round((w - dw) / 2), Math.round((boxH - dh) / 2), dw, dh);
+        }
+        if (withText) {
+            const date = iso ? iso.split('-').reverse().join('-') : '';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const lines = [name, date].filter(Boolean);
+            lines.forEach((line, i) => {
+                let size = Math.round(strip * (lines.length === 2 ? 0.36 : 0.5));
+                ctx.font = 'bold ' + size + 'px Arial, sans-serif';
+                while (size > 6 && ctx.measureText(line).width > w * 0.94) { size -= 1; ctx.font = 'bold ' + size + 'px Arial, sans-serif'; }
+                ctx.fillText(line, w / 2, boxH + (strip * (i + 0.5)) / lines.length);
+            });
+        }
+    }
+
+    // Exam mode: find the JPEG quality, and if the notice allows it a larger picture, that lands inside the KB range.
+    // Portals differ on 1 KB = 1,000 or 1,024 bytes, so the file is kept inside both readings.
+    async function examRender() {
+        const run = ++examRun;
+        const p = currentExamPreset();
+        const minBytes = p.minKB * 1024, maxBytes = p.maxKB * 1000;
+        const encode = (q) => new Promise((res) => canvas.toBlob((b) => res(b ? b.size : 0), 'image/jpeg', q));
+        const scales = p.grow ? [1, 1.25, 1.5, 2, 2.5, 3, 4, 5].filter((k) => k <= (p.maxScale || 3)) : [1];
+        let fit = null;
+        for (const sc of scales) {
+            drawExam(p, sc);
+            fit = await QTCalc.imageResizer.fitQuality(encode, minBytes, maxBytes);
+            if (run !== examRun) return;
+            if (fit.status !== 'too-small') break;
+        }
+        const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', fit.quality));
+        if (run !== examRun) return;
+        examBlob = blob;
+        document.getElementById('newSize').textContent = canvas.width + ' × ' + canvas.height + ' px';
+        document.getElementById('fileSize').textContent = QTCalc.imageResizer.fileSizeLabel(blob.size);
+        const out = document.getElementById('examFit');
+        const range = p.minKB + ' to ' + p.maxKB + ' KB';
+        const ok = blob.size >= minBytes && blob.size <= maxBytes;
+        out.dataset.status = ok ? 'ok' : fit.status;
+        out.textContent = ok
+            ? 'Ready: ' + QTCalc.imageResizer.fileSizeLabel(blob.size) + ', inside ' + range + ', JPEG quality ' + Math.round(fit.quality * 100) + '%.'
+            : fit.status === 'too-big'
+                ? 'Still over ' + p.maxKB + ' KB at the lowest quality. Try a simpler photo with a plain background.'
+                : 'Still under ' + p.minKB + ' KB even at full quality. Scan or photograph it again, larger and sharper.';
+    }
 
     function handleFileSelect(event) {
         const file = event.target.files[0];
@@ -719,7 +879,13 @@
         document.getElementById('percentageMode').classList.add('hidden');
         document.getElementById('dimensionsMode').classList.add('hidden');
         document.getElementById('presetMode').classList.add('hidden');
+        document.getElementById('examMode').classList.add('hidden');
 
+        if (mode === 'exam') {
+            document.getElementById('examMode').classList.remove('hidden');
+            applyExamPreset();
+            return;
+        }
         if (mode === 'percentage') {
             document.getElementById('percentageMode').classList.remove('hidden');
         } else if (mode === 'dimensions') {
@@ -775,6 +941,23 @@
 
     function resizeImage() {
         if (!originalImage) return;
+        const exam = document.getElementById('resizeMode').value === 'exam';
+        const formatBox = document.getElementById('outputFormat').closest('div');
+        const qualityBox = document.getElementById('qualityControl');
+        if (exam) {
+            // The exam fit always writes JPEG at its own quality, so these two controls step aside
+            formatBox.classList.add('hidden');
+            qualityBox.classList.add('hidden');
+            formatBox.dataset.exam = '1';
+            examRender();
+            return;
+        }
+        if (formatBox.dataset.exam) {
+            formatBox.classList.remove('hidden');
+            qualityBox.classList.toggle('hidden', document.getElementById('outputFormat').value === 'image/png');
+            delete formatBox.dataset.exam;
+        }
+        examBlob = null;
 
         const size = QTCalc.imageResizer.targetSize(
             document.getElementById('resizeMode').value,
@@ -807,6 +990,15 @@
     }
 
     function downloadImage() {
+        if (document.getElementById('resizeMode').value === 'exam' && examBlob) {
+            const url = URL.createObjectURL(examBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentExamPreset().file;
+            a.click();
+            URL.revokeObjectURL(url);
+            return;
+        }
         const format = document.getElementById('outputFormat').value;
         const quality = parseInt(document.getElementById('quality').value) / 100;
 
