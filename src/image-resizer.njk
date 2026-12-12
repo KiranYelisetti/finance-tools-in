@@ -2,8 +2,9 @@
 title: "Image Resizer Online 2026 | Compress to 20kb, 50kb, 100kb"
 layout: base.njk
 date: 2026-09-24
+updated: 2026-12-12
 meta_title: "Image Resizer Online 2026 - Resize JPG/PNG to 20kb, 50kb"
-meta_description: "Resize and compress photos and signatures to a target size such as 20 KB, 50 KB or 100 KB for online application forms, convert between JPG, PNG and WebP, and learn how pixels, DPI and quality settings change the file size. Everything runs in your browser."
+meta_description: "Resize a photo or signature for SSC, RRB, IBPS, UPSC or TGPSC with sizes from each notice, fitted to the KB range in your browser. Or any image to 20 or 50 KB."
 meta_keywords: "resize image to 20kb, compress image to 50kb, online photo resizer for signature, resize jpg for exam form, passport size photo converter, image compressor 2026, jpg to png, png to webp"
 noIconFont: true
 ---
@@ -219,6 +220,7 @@ noIconFont: true
                                 <select id="resizeMode" onchange="updateResizeMode()"
                                     class="qt-input w-full">
                                     <option value="percentage">Percentage</option>
+                                    <option value="exam">Exam photo or signature</option>
                                     <option value="dimensions">Custom Dimensions</option>
                                     <option value="preset">Preset Sizes</option>
                                 </select>
@@ -255,6 +257,36 @@ noIconFont: true
                                         class="w-4 h-4 mr-2">
                                     <label for="maintainRatio" class="font-semibold">Maintain
                                         aspect ratio</label>
+                                </div>
+                            </div>
+
+                            <!-- Exam Mode: sizes from each exam's own notice (src/_data/examUploads.js) -->
+                            <div id="examMode" class="hidden space-y-3">
+                                <label for="examPreset" class="qt-label mb-2">Exam and upload</label>
+                                <select id="examPreset" onchange="applyExamPreset()" class="qt-input w-full">
+                                    {%- set lastExam = "" %}
+                                    {%- for p in examUploads.presets %}
+                                    {%- if p.exam != lastExam %}{% if lastExam %}</optgroup>{% endif %}<optgroup label="{{ p.exam }}">{% set lastExam = p.exam %}{% endif %}
+                                    <option value="{{ p.id }}">{{ p.exam }} {{ p.item | lower }}, {{ p.minKB }} to {{ p.maxKB }} KB</option>
+                                    {%- endfor %}
+                                    </optgroup>
+                                </select>
+                                <div id="examRule" class="qt-well text-sm space-y-1.5" aria-live="polite">
+                                    <p id="examRuleText" class="font-semibold"></p>
+                                    <p id="examRuleNote" class="text-muted"></p>
+                                    <p class="text-xs text-muted">From <a id="examSource" class="qt-link" href="#" target="_blank" rel="noopener"></a>, read on {{ examUploads.READ | humanDate }}.</p>
+                                </div>
+                                <p id="examFit" class="text-sm font-semibold" aria-live="polite"></p>
+                                <div id="nameDateBox" class="hidden space-y-2">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="nameDateOn" class="w-4 h-4 mr-2" onchange="resizeImage()">
+                                        <label for="nameDateOn" class="font-semibold">Print name and date under the photo</label>
+                                    </div>
+                                    <p class="text-xs text-muted">Only if your form asks for it. None of these notices asks in writing. TGPSC's registration form shows a sample photo with the name and the date of the photo printed under the face.</p>
+                                    <div id="nameDateFields" class="grid grid-cols-2 gap-2">
+                                        <input type="text" id="nameDateName" class="qt-input" maxlength="40" placeholder="Your name" aria-label="Name to print" oninput="resizeImage()">
+                                        <input type="date" id="nameDateDate" class="qt-input" aria-label="Date the photo was taken" onchange="resizeImage()">
+                                    </div>
                                 </div>
                             </div>
 
@@ -412,6 +444,27 @@ noIconFont: true
             </p>
         </div>
 
+        <!-- Exam sizes, from each notice (src/_data/examUploads.js) -->
+        <div class="mt-8 p-8" id="exam-sizes">
+            <h2 class="qt-section-title mb-4">Photo and Signature Sizes for SSC, RRB, IBPS, UPSC and TGPSC</h2>
+            <p class="mb-4">
+                Choose Exam photo or signature in the Resize Mode box above and the tool does the rest: it crops a photo to the frame, fits a signature whole on white, and finds the JPEG quality that lands inside the notice's KB range. Every figure below is copied from that exam's own latest notice, read on {{ examUploads.READ | humanDate }}.
+            </p>
+            <div class="qt-table-wrap mb-4">
+                <table class="qt-table">
+                    <thead><tr><th scope="col">Exam</th><th scope="col">Upload</th><th scope="col">The notice asks for</th><th scope="col">Source</th></tr></thead>
+                    <tbody>
+                        {%- for p in examUploads.presets %}
+                        <tr><td><strong>{{ p.exam }}</strong></td><td>{{ p.item }}</td><td>{{ p.rule }}{% if p.note %} <span class="text-muted">{{ p.note }}</span>{% endif %}</td><td><a class="qt-link" href="{{ examUploads.sources[p.source].url }}" target="_blank" rel="noopener">{{ examUploads.sources[p.source].label }}</a></td></tr>
+                        {%- endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="mb-4">
+                SSC and RRB no longer take an uploaded photo: the application captures it live through your webcam or phone camera, so only the signature needs resizing. IBPS and UPSC take both an uploaded photo and a live one, and compare the two. Notices change every year, so check the one for your exam before you upload.
+            </p>
+        </div>
+
         <!-- DPI -->
         <div class="mt-8 p-8">
             <h2 class="qt-section-title mb-4">Pixels, Centimetres and DPI</h2>
@@ -504,9 +557,105 @@ noIconFont: true
 {% block scripts %}
 <script src="/js/calc/image-resizer.js"></script>
 <script>
+    // Exam presets, written at build time from src/_data/examUploads.js
+    const EXAM_UPLOADS = {{ examUploads.presets | dump | safe }};
+    const EXAM_SOURCES = {{ examUploads.sources | dump | safe }};
+</script>
+<script>
     let originalImage = null;
     let canvas = document.getElementById('canvas');
     let ctx = canvas.getContext('2d');
+    let examRun = 0;     // the newest exam render; older ones stop when they see a newer number
+    let examBlob = null; // the exact file the exam fit produced, which Download saves
+
+    function currentExamPreset() {
+        const id = document.getElementById('examPreset').value;
+        return EXAM_UPLOADS.find((p) => p.id === id) || EXAM_UPLOADS[0];
+    }
+
+    function applyExamPreset() {
+        const p = currentExamPreset();
+        const src = EXAM_SOURCES[p.source];
+        document.getElementById('examRuleText').textContent = p.exam + ' ' + p.item.toLowerCase() + ': ' + p.rule;
+        document.getElementById('examRuleNote').textContent = p.note || '';
+        document.getElementById('examRuleNote').classList.toggle('hidden', !p.note);
+        const link = document.getElementById('examSource');
+        link.textContent = src.label;
+        link.href = src.url;
+        document.getElementById('nameDateBox').classList.toggle('hidden', p.kind !== 'photo');
+        const date = document.getElementById('nameDateDate');
+        if (!date.value) date.value = new Date().toISOString().slice(0, 10);
+        resizeImage();
+    }
+
+    // Draws the picture into the preset's frame at scale x the preset's pixels. Photos are cropped from the centre,
+    // signatures are fitted whole on white. An optional strip under a photo carries the name and the date.
+    function drawExam(p, scale) {
+        const w = Math.round(p.width * scale);
+        const h = Math.round(p.height * scale);
+        canvas.width = w;
+        canvas.height = h;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        const name = document.getElementById('nameDateName').value.trim();
+        const iso = document.getElementById('nameDateDate').value;
+        const withText = p.kind === 'photo' && document.getElementById('nameDateOn').checked && (name || iso);
+        const strip = withText ? Math.round(h * 0.18) : 0;
+        const boxH = h - strip;
+        const img = originalImage;
+        if (p.fit === 'cover') {
+            const c = QTCalc.imageResizer.coverCrop(img.width, img.height, w, boxH);
+            ctx.drawImage(img, c.sx, c.sy, c.sw, c.sh, 0, 0, w, boxH);
+        } else {
+            const k = Math.min(w / img.width, boxH / img.height);
+            const dw = Math.round(img.width * k), dh = Math.round(img.height * k);
+            ctx.drawImage(img, Math.round((w - dw) / 2), Math.round((boxH - dh) / 2), dw, dh);
+        }
+        if (withText) {
+            const date = iso ? iso.split('-').reverse().join('-') : '';
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const lines = [name, date].filter(Boolean);
+            lines.forEach((line, i) => {
+                let size = Math.round(strip * (lines.length === 2 ? 0.36 : 0.5));
+                ctx.font = 'bold ' + size + 'px Arial, sans-serif';
+                while (size > 6 && ctx.measureText(line).width > w * 0.94) { size -= 1; ctx.font = 'bold ' + size + 'px Arial, sans-serif'; }
+                ctx.fillText(line, w / 2, boxH + (strip * (i + 0.5)) / lines.length);
+            });
+        }
+    }
+
+    // Exam mode: find the JPEG quality, and if the notice allows it a larger picture, that lands inside the KB range.
+    // Portals differ on 1 KB = 1,000 or 1,024 bytes, so the file is kept inside both readings.
+    async function examRender() {
+        const run = ++examRun;
+        const p = currentExamPreset();
+        const minBytes = p.minKB * 1024, maxBytes = p.maxKB * 1000;
+        const encode = (q) => new Promise((res) => canvas.toBlob((b) => res(b ? b.size : 0), 'image/jpeg', q));
+        const scales = p.grow ? [1, 1.25, 1.5, 2, 2.5, 3, 4, 5].filter((k) => k <= (p.maxScale || 3)) : [1];
+        let fit = null;
+        for (const sc of scales) {
+            drawExam(p, sc);
+            fit = await QTCalc.imageResizer.fitQuality(encode, minBytes, maxBytes);
+            if (run !== examRun) return;
+            if (fit.status !== 'too-small') break;
+        }
+        const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', fit.quality));
+        if (run !== examRun) return;
+        examBlob = blob;
+        document.getElementById('newSize').textContent = canvas.width + ' × ' + canvas.height + ' px';
+        document.getElementById('fileSize').textContent = QTCalc.imageResizer.fileSizeLabel(blob.size);
+        const out = document.getElementById('examFit');
+        const range = p.minKB + ' to ' + p.maxKB + ' KB';
+        const ok = blob.size >= minBytes && blob.size <= maxBytes;
+        out.dataset.status = ok ? 'ok' : fit.status;
+        out.textContent = ok
+            ? 'Ready: ' + QTCalc.imageResizer.fileSizeLabel(blob.size) + ', inside ' + range + ', JPEG quality ' + Math.round(fit.quality * 100) + '%.'
+            : fit.status === 'too-big'
+                ? 'Still over ' + p.maxKB + ' KB at the lowest quality. Try a simpler photo with a plain background.'
+                : 'Still under ' + p.minKB + ' KB even at full quality. Scan or photograph it again, larger and sharper.';
+    }
 
     function handleFileSelect(event) {
         const file = event.target.files[0];
@@ -539,7 +688,13 @@ noIconFont: true
         document.getElementById('percentageMode').classList.add('hidden');
         document.getElementById('dimensionsMode').classList.add('hidden');
         document.getElementById('presetMode').classList.add('hidden');
+        document.getElementById('examMode').classList.add('hidden');
 
+        if (mode === 'exam') {
+            document.getElementById('examMode').classList.remove('hidden');
+            applyExamPreset();
+            return;
+        }
         if (mode === 'percentage') {
             document.getElementById('percentageMode').classList.remove('hidden');
         } else if (mode === 'dimensions') {
@@ -595,6 +750,23 @@ noIconFont: true
 
     function resizeImage() {
         if (!originalImage) return;
+        const exam = document.getElementById('resizeMode').value === 'exam';
+        const formatBox = document.getElementById('outputFormat').closest('div');
+        const qualityBox = document.getElementById('qualityControl');
+        if (exam) {
+            // The exam fit always writes JPEG at its own quality, so these two controls step aside
+            formatBox.classList.add('hidden');
+            qualityBox.classList.add('hidden');
+            formatBox.dataset.exam = '1';
+            examRender();
+            return;
+        }
+        if (formatBox.dataset.exam) {
+            formatBox.classList.remove('hidden');
+            qualityBox.classList.toggle('hidden', document.getElementById('outputFormat').value === 'image/png');
+            delete formatBox.dataset.exam;
+        }
+        examBlob = null;
 
         const size = QTCalc.imageResizer.targetSize(
             document.getElementById('resizeMode').value,
@@ -627,6 +799,15 @@ noIconFont: true
     }
 
     function downloadImage() {
+        if (document.getElementById('resizeMode').value === 'exam' && examBlob) {
+            const url = URL.createObjectURL(examBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentExamPreset().file;
+            a.click();
+            URL.revokeObjectURL(url);
+            return;
+        }
         const format = document.getElementById('outputFormat').value;
         const quality = parseInt(document.getElementById('quality').value) / 100;
 

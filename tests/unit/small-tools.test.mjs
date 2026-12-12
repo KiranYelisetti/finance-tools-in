@@ -160,3 +160,37 @@ test("image: presets, extensions and size labels", () => {
   assert.equal(Img.fileSizeLabel(1048576), "1024.00 KB"); // exactly 1 MB still shows in KB
   assert.equal(Img.fileSizeLabel(1572864), "1.50 MB");
 });
+
+// ── Image resizer: exam presets (12 Dec 2026) ──
+
+test("image resizer: a landscape photo cropped for a portrait frame keeps the middle", () => {
+  assert.deepEqual(Img.coverCrop(4000, 3000, 200, 230), { sx: 696, sy: 0, sw: 2609, sh: 3000 });
+});
+
+test("image resizer: a tall photo cropped for a square frame loses top and bottom evenly", () => {
+  assert.deepEqual(Img.coverCrop(3000, 4000, 350, 350), { sx: 0, sy: 500, sw: 3000, sh: 3000 });
+});
+
+test("image resizer: same shape means no crop", () => {
+  assert.deepEqual(Img.coverCrop(400, 460, 200, 230), { sx: 0, sy: 0, sw: 400, sh: 460 });
+});
+
+// A fake encoder: size grows with quality, like a real JPEG
+const fakeJpeg = (base) => (q) => Math.round(base * (0.15 + q * q));
+
+test("image resizer: the quality search lands inside 20 to 50 KB", async () => {
+  const r = await Img.fitQuality(fakeJpeg(80 * 1024), 20 * 1024, 50 * 1024);
+  assert.equal(r.status, "ok");
+  assert.ok(r.bytes >= 20 * 1024 && r.bytes <= 50 * 1024, String(r.bytes));
+  assert.ok(r.bytes > 45 * 1024, "keeps as much quality as the limit allows: " + r.bytes);
+});
+
+test("image resizer: a small file at full quality is kept as it is", async () => {
+  const r = await Img.fitQuality(fakeJpeg(30 * 1024), 10 * 1024, 50 * 1024);
+  assert.deepEqual([r.status, r.quality], ["ok", 1]);
+});
+
+test("image resizer: too big even at the lowest quality, and too small even at full quality", async () => {
+  assert.equal((await Img.fitQuality(fakeJpeg(400 * 1024), 20 * 1024, 50 * 1024)).status, "too-big");
+  assert.equal((await Img.fitQuality(fakeJpeg(8 * 1024), 20 * 1024, 50 * 1024)).status, "too-small");
+});
